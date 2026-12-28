@@ -43,7 +43,7 @@
     const img = new Image()
     img.loading = 'lazy'
     img.alt = legendas[0]
-    img.src = url(ids[0])
+    img.src = 'assets/previas/'+ids[0]+'.webp'
     const titulo = document.createElement('strong')
     titulo.textContent = nome
     const info = document.createElement('span')

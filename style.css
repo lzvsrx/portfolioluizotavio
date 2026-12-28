@@ -9,7 +9,7 @@ a{color:inherit;text-decoration:none}
 .logo{font-size:22px;font-weight:700;letter-spacing:-1px}
 .logo img{width:33px;margin-right:9px}
 nav{gap:34px;color:#bfcbda;font-size:15px}
-a:hover,span,small,#contato a,nav a:first-child{color:var(--mint)}
+a:hover,span,small,#contato a{color:var(--mint)}
 .btn,input{border:1px solid #344351;border-radius:9px;padding:14px 21px;gap:10px;background:#0e1620;font:600 15px Space;color:white;cursor:pointer}
 .btn:hover{border-color:var(--mint);filter:brightness(1.15)}
 .btn img,.meta img{width:19px}
@@ -104,7 +104,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .instagram img{width:19px}
 #contato .instagram{margin-top:14px;font-size:16px}
 .instagram:hover{text-decoration:underline}
-#pedido{scroll-margin-top:16px}
+#pedido{scroll-margin-top:10px}
 #direct,#contato #abrirDirect{font-size:15px;color:#ffadd7;border-color:#a54878;background:#291829;justify-content:center}
 #pedido #copiar{background:transparent;border:none;text-decoration:underline;padding:4px}
 .perfil,.arquivo{display:inline-block;color:var(--mint);font-size:15px}
@@ -200,3 +200,37 @@ dialog img{clear:both;display:block;width:100%;height:65dvh;object-fit:contain}
 @keyframes abrir{from{opacity:.4;transform:scale(.96)}to{opacity:1;transform:none}}
 @keyframes selecionar{50%{transform:scale(.95)}}
 @media(max-width:600px){h2.em-cena:after{display:none}}
+
+/* Navegação persistente */
+html{scroll-padding-top:90px}
+header{position:sticky;top:0;z-index:4;background:#070c12f7}
+header .wrap{height:70px}
+.repos-menu{display:none}
+@media(max-width:980px){
+ html{scroll-padding-top:72px}
+ header .wrap{height:auto;padding:11px 0;gap:8px}
+ header .btn{padding:9px 11px;font-size:14px;margin:0}
+ header .logo{margin-right:auto}
+ #menu{background:#111d28;color:white;border-color:#344351}
+ #navegacao:not([hidden]){display:grid;grid-template-columns:1fr 1fr;margin:0;padding:6px 0;gap:5px;max-height:60dvh;overflow:auto}
+ #navegacao a{display:block;padding:12px 6px;border-bottom:1px solid var(--line);font-size:14px}
+ .hero{padding-top:18px}
+}
+@media(max-width:600px){
+ .retrato{margin:8px auto 26px;width:min(78%,265px)}
+ .hero h1{margin:14px 0}
+ .hero p{margin:12px 0}
+ .hero .actions{margin-top:19px}
+ .hero small{font-size:10px;letter-spacing:.6px}
+ .hero .pessoal{margin-top:6px}
+ .hero .ondas{top:12px}
+ header .btn img{display:none}
+ header .logo{font-size:17px}
+ header .logo img{width:25px;margin-right:5px}
+ .hero .actions a{justify-content:center;flex:auto}
+}
+@media(max-width:365px){
+ header .logo img{display:none}
+ header .btn{font-size:13px;padding:9px}
+ .hero .actions a{font-size:12px;padding:12px 5px}
+}

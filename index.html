@@ -10,13 +10,14 @@
 <title>Luiz Otavio Valenzi Sousa • Desenvolvedor Full Stack, Fotógrafo e Youtuber</title>
 <meta name="description" content="Luiz Otavio Valenzi Sousa, desenvolvedor full stack, fotógrafo e youtuber em Pouso Alegre, MG. Conheça lojas virtuais, aplicativos e sistemas com IA e solicite um orçamento.">
 <link rel="icon" href="assets/code-xml.svg">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <body id="inicio">
 <a class="atalho" href="#pedido">Ir para orçamento</a>
 <header><div class="wrap">
 <a class="logo" href="#inicio"><img src="assets/code-xml.svg" alt="">Luiz Otavio<span>.dev</span></a>
-<nav><a href="#servicos">Serviços</a><a href="#destaques">Projetos</a><a href="#galeria">Galeria</a><a href="#skills">Conhecimentos</a><a href="#formacao">Formação</a><a href="#certificados">Certificados</a></nav>
-<a class="btn" href="#contato"><img src="assets/mail.svg" alt="">Contato</a>
+<nav id="navegacao" aria-label="Seções do portfólio"><a href="#servicos">Serviços</a><a href="#destaques">Projetos</a><a href="#galeria">Galeria</a><a href="#skills">Conhecimentos</a><a href="#formacao">Formação</a><a href="#certificados">Certificados</a><a class="repos-menu" href="#projetos">GitHub</a><a class="repos-menu" href="#contato">Dúvidas</a></nav>
+<a class="btn" href="#pedido"><img src="assets/mail.svg" alt="">Orçamento</a>
+<button hidden class="btn" id="menu" aria-controls="navegacao" aria-expanded="false">Menu</button>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -26,7 +27,7 @@
 <p>Desenvolvo sites, lojas virtuais e aplicativos. Também crio sistemas e automações com IA para reduzir o trabalho manual da sua equipe.</p>
 <div class="meta"><img src="assets/map-pin.svg" alt="">Pouso Alegre, MG <b></b><img src="assets/cake.svg" alt=""><output id="idade"></output></div>
 <div class="meta pessoal"><img src="assets/user-round.svg" alt="">Solteiro<b></b><a class="instagram" href="https://www.instagram.com/luizotaviodevfull/" target="_blank" rel="noopener noreferrer"><img src="assets/instagram.svg" alt="Instagram">@luizotaviodevfull</a></div>
-<div class="actions"><a class="btn primary" href="#contato"><img src="assets/mail.svg" alt="">Pedir orçamento</a><a class="btn" href="#destaques"><img src="assets/globe.svg" alt="">Ver projetos</a></div>
+<div class="actions"><a class="btn primary" href="#pedido"><img src="assets/mail.svg" alt="">Pedir orçamento</a><a class="btn" href="#destaques"><img src="assets/globe.svg" alt="">Ver projetos</a></div>
 <a class="perfil" href="Luiz-Otavio-Valenzi-Sousa.pdf?v=2" download>↓ Baixar apresentação profissional (PDF)</a>
 </div>
 <div class="retrato">
@@ -44,34 +45,21 @@
 <g class="selo" transform="translate(447 121)"><rect x="-25" y="-25" width="50" height="50" rx="15"/><path d="M-15-8H-8L-5-12H5L8-8H15V11H-15Z"/><circle r="6" cy="1"/></g>
 <g class="selo" transform="translate(449 364)"><rect x="-25" y="-25" width="50" height="50" rx="15"/><path d="M-6-10L10 0L-6 10Z" fill="currentColor"/></g>
 </g></svg>
-<figure><img width="260" height="325" src="assets/luiz-otavio.jpg" alt="Luiz Otavio Valenzi Sousa segurando uma câmera" fetchpriority="high"><figcaption>Luiz Otavio Valenzi Sousa <span>Autor deste portfólio</span></figcaption></figure>
+<figure><img width="260" height="325" src="assets/previas/perfil.webp" alt="Luiz Otavio Valenzi Sousa segurando uma câmera" fetchpriority="high"><figcaption>Luiz Otavio Valenzi Sousa <span>Autor deste portfólio</span></figcaption></figure>
 </div>
 </section>
 <section id="servicos">
 <small>Serviços</small>
 <h2>Como posso ajudar seu negócio?</h2>
-<div class="grid"><article><img src="assets/globe.svg" alt=""><h3>Sites e lojas virtuais</h3><p>Apresente seus serviços, receba pedidos de orçamento ou venda produtos com catálogo, sacola e acompanhamento de pedidos.</p><a href="#contato" data-servico="Sites e lojas virtuais">Pedir orçamento →</a></article>
-<article><img src="assets/smartphone.svg" alt=""><h3>Aplicativos</h3><p>Leve uma tarefa para o celular, desde consultar pedidos até organizar uma rotina com lembretes e recursos de acessibilidade.</p><a href="#contato" data-servico="Aplicativos">Pedir orçamento →</a></article>
-<article><img src="assets/database.svg" alt=""><h3>Sistemas e integrações</h3><p>Substitua planilhas dispersas por cadastros, filtros e relatórios. Conecte ferramentas que sua equipe já usa por meio de APIs.</p><a href="#contato" data-servico="Sistemas e integrações">Pedir orçamento →</a></article>
-<article><img src="assets/cpu.svg" alt=""><h3>IA e automação</h3><p>Organize informações, classifique solicitações ou prepare respostas para revisão da equipe com um assistente personalizado.</p><a href="#contato" data-servico="IA e automação">Pedir orçamento →</a></article>
-<article><img src="assets/flask-conical.svg" alt=""><h3>Testes e melhorias</h3><p>Já tem um sistema? Posso investigar falhas, corrigir telas difíceis de usar e automatizar testes dos fluxos mais importantes.</p><a href="#contato" data-servico="Testes e melhorias">Pedir orçamento →</a></article>
-<article><img src="assets/gamepad-2.svg" alt=""><h3>Jogos e experiências 3D</h3><p>Teste uma ideia com um protótipo em Unity, da movimentação do personagem às regras, à interface e aos efeitos sonoros.</p><a href="#contato" data-servico="Jogos e experiências 3D">Pedir orçamento →</a></article>
+<div class="grid"><article><img src="assets/globe.svg" alt=""><h3>Sites e lojas virtuais</h3><p>Apresente seus serviços, receba pedidos de orçamento ou venda produtos com catálogo, sacola e acompanhamento de pedidos.</p><a href="#pedido" data-servico="Sites e lojas virtuais">Pedir orçamento →</a></article>
+<article><img src="assets/smartphone.svg" alt=""><h3>Aplicativos</h3><p>Leve uma tarefa para o celular, desde consultar pedidos até organizar uma rotina com lembretes e recursos de acessibilidade.</p><a href="#pedido" data-servico="Aplicativos">Pedir orçamento →</a></article>
+<article><img src="assets/database.svg" alt=""><h3>Sistemas e integrações</h3><p>Substitua planilhas dispersas por cadastros, filtros e relatórios. Conecte ferramentas que sua equipe já usa por meio de APIs.</p><a href="#pedido" data-servico="Sistemas e integrações">Pedir orçamento →</a></article>
+<article><img src="assets/cpu.svg" alt=""><h3>IA e automação</h3><p>Organize informações, classifique solicitações ou prepare respostas para revisão da equipe com um assistente personalizado.</p><a href="#pedido" data-servico="IA e automação">Pedir orçamento →</a></article>
+<article><img src="assets/flask-conical.svg" alt=""><h3>Testes e melhorias</h3><p>Já tem um sistema? Posso investigar falhas, corrigir telas difíceis de usar e automatizar testes dos fluxos mais importantes.</p><a href="#pedido" data-servico="Testes e melhorias">Pedir orçamento →</a></article>
+<article><img src="assets/gamepad-2.svg" alt=""><h3>Jogos e experiências 3D</h3><p>Teste uma ideia com um protótipo em Unity, da movimentação do personagem às regras, à interface e aos efeitos sonoros.</p><a href="#pedido" data-servico="Jogos e experiências 3D">Pedir orçamento →</a></article>
 </div>
 <p>Aceito qualquer desafio, inclusive ideias fora desta lista. Antes de assumir um projeto, explico o que consigo entregar, o que preciso pesquisar e quais são os limites técnicos.</p>
-<a href="#contato" data-servico="Outro desafio">Apresentar outro desafio →</a>
-</section>
-<section id="galeria">
-<small>Arquivo visual</small>
-<h2>Projetos realizados</h2>
-<p>Explore versões concluídas, interfaces e estudos visuais, mesmo sem uma demonstração online. A categoria Estudos inclui material de referência dos cursos. Selecione uma imagem para ampliar.</p>
-<div class="filtros" aria-label="Categorias de imagens"></div>
-<div class="grid"></div>
-<dialog aria-labelledby="nomeFoto">
-<form method="dialog"><button class="btn">Fechar ×</button></form>
-<h3 id="nomeFoto"></h3>
-<img alt="">
-<div class="controles"><button type="button" class="btn" aria-label="Imagem anterior">←</button><output aria-live="polite"></output><button type="button" class="btn" aria-label="Próxima imagem">→</button></div>
-</dialog>
+<a href="#pedido" data-servico="Outro desafio">Apresentar outro desafio →</a>
 </section>
 <section id="destaques">
 <h2><img src="assets/globe.svg" alt="">Projetos em destaque</h2>
@@ -133,6 +121,19 @@
 </article>
 </div>
 </section>
+<section id="galeria">
+<small>Arquivo visual</small>
+<h2>Projetos realizados</h2>
+<p>Explore versões concluídas, interfaces e estudos visuais, mesmo sem uma demonstração online. A categoria Estudos inclui material de referência dos cursos. Selecione uma imagem para ampliar.</p>
+<div class="filtros" aria-label="Categorias de imagens"></div>
+<div class="grid"></div>
+<dialog aria-labelledby="nomeFoto">
+<form method="dialog"><button class="btn">Fechar ×</button></form>
+<h3 id="nomeFoto"></h3>
+<img alt="">
+<div class="controles"><button type="button" class="btn" aria-label="Imagem anterior">←</button><output aria-live="polite"></output><button type="button" class="btn" aria-label="Próxima imagem">→</button></div>
+</dialog>
+</section>
 <section id="contato">
 <div>
 <small>Orçamento</small>
@@ -193,7 +194,7 @@
 <div class="grid" id="lista"></div>
 <button class="btn" hidden>Mostrar mais</button>
 </section>
-<footer><a href="#inicio">Luiz Otavio Valenzi Sousa ↑</a><a class="btn primary" href="#contato">Conversar sobre um projeto →</a></footer></main>
-<script src="galeria.js"></script><script src="repos.js"></script><script src="projetos.js"></script><script src="cursos.js"></script><script src="site.js?v=6"></script>
-<script src="movimento.js"></script>
+<footer><a href="#inicio">Luiz Otavio Valenzi Sousa ↑</a><a class="btn primary" href="#pedido">Conversar sobre um projeto →</a></footer></main>
+<script src="galeria.js?v=13"></script><script src="repos.js"></script><script src="projetos.js"></script><script src="cursos.js"></script><script src="site.js?v=6"></script>
+<script src="menu.js"></script><script src="movimento.js"></script>
 </body></html>
