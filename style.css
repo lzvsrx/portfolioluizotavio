@@ -107,3 +107,17 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 #pedido{scroll-margin-top:16px}
 #direct,#contato #abrirDirect{font-size:15px;color:#ffadd7;border-color:#a54878;background:#291829;justify-content:center}
 #pedido #copiar{background:transparent;border:none;text-decoration:underline;padding:4px}
+.perfil,.arquivo{display:inline-block;color:var(--mint);font-size:15px}
+.perfil{margin-top:20px}
+.arquivo{margin-bottom:25px}
+#destaques h2{margin-bottom:10px}
+.caso{padding:16px 24px;border-top:1px solid var(--line);border-bottom:none}
+.caso summary,.caso strong{color:white}
+.caso h4{color:var(--mint);margin:20px 0 12px;line-height:1.4}
+.caso p{margin:0 0 14px}
+.caso a{color:var(--mint)}
+.perfil:hover,.arquivo:hover,.caso a:hover{text-decoration:underline}
+.atalho{position:fixed;top:-100px;left:12px;z-index:5;padding:14px;background:#09131c}
+.atalho:focus{top:12px}
+:focus-visible{outline:3px solid #55f4cd;outline-offset:3px}
+@media(min-width:761px){.vitrine:has(.caso[open]){align-items:start}}
