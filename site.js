@@ -17,13 +17,13 @@ itens('areas',['Desenvolvimento web e APIs','Aplicativos com React Native','IA e
 
 const normalizar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
 function mostrar(limite){
-  const termo = normalizar($('input').value)
+  const termo = normalizar($('#certificados input').value)
   const resultados = cursos.filter(nome=>normalizar(nome).includes(termo))
   $('#total').textContent = resultados.length ? Math.min(limite,resultados.length)+' de '+resultados.length+' títulos' : 'Nenhum título encontrado. Tente outro termo.'
   $('#lista').innerHTML = resultados.slice(0,limite).map(nome=>'<article><img src="assets/award.svg" alt="">'+nome+'</article>').join('')
-  $('button').hidden = limite >= resultados.length
-  $('button').onclick = ()=>mostrar(limite+18)
+  $('#certificados button').hidden = limite >= resultados.length
+  $('#certificados button').onclick = ()=>mostrar(limite+18)
 }
-$('input').oninput = ()=>mostrar(9)
+$('#certificados input').oninput = ()=>mostrar(9)
 mostrar(9)
 
