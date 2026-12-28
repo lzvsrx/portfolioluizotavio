@@ -234,3 +234,22 @@ header .wrap{height:70px}
  header .btn{font-size:13px;padding:9px}
  .hero .actions a{font-size:12px;padding:12px 5px}
 }
+#canais:not([hidden]){display:grid;gap:12px}
+#whats{border-color:#41855a;color:#8dffaf;background:#10281e}
+#midia a,#estatisticas a{color:var(--mint)}
+.fotos,.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fotos img,.videos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.fotos img{object-fit:contain;background:#0c1521}
+.fotos a:first-child{grid-row:span 2}
+.fotos a:first-child img{height:100%;object-fit:cover;object-position:center top}
+.videos{grid-template-columns:1fr 1fr}
+.videos strong{display:block;color:white;margin:14px 0}
+#midia h3{margin-top:32px}
+#depoimentos .btn{width:fit-content}
+#estatisticas{scroll-margin-top:16px}
+#estatisticas .grid{grid-template-columns:1fr 1fr;margin-top:20px}
+#estatisticas output{display:block;color:var(--mint);font-size:28px}
+#estatisticas p{max-width:780px}
+@media(max-width:740px){.videos{grid-template-columns:1fr}.fotos{grid-template-columns:1fr 1fr;gap:8px}.fotos a:first-child{grid-row:span 2}#estatisticas article{padding:12px}}
+@media(max-width:740px){.fotos a:first-child{grid-row:auto;grid-column:span 2}.fotos a:first-child img{height:260px;object-fit:contain}}
+#canais[hidden],#abrirDirect[hidden]{display:none}

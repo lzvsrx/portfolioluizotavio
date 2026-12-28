@@ -64,7 +64,7 @@ async function copiarPedido(instagram){
   const texto = mensagem()
   try {
     await navigator.clipboard.writeText(texto)
-    aviso.textContent = instagram ? 'Pedido copiado. Abra a conversa, cole a mensagem e envie.' : 'Mensagem copiada. Cole no e-mail ou no Instagram.'
+    aviso.textContent = instagram ? 'Pedido copiado. Abra a conversa, cole a mensagem e envie.' : 'Mensagem copiada. Cole no aplicativo de sua preferência.'
   } catch {
     aviso.textContent = 'Selecione e copie o pedido abaixo antes de enviar.\n\n'+texto
   }
@@ -73,3 +73,17 @@ async function copiarPedido(instagram){
 }
 $('#direct').onclick = () => copiarPedido(true)
 $('#copiar').onclick = () => copiarPedido(false)
+
+function atualizarCanais(){
+  const pronto = Boolean(pedido.elements.ideia.value.trim())
+  $('#canais').hidden = !pronto
+  pedido.elements.ideia.setCustomValidity(pronto ? '' : 'Descreva o projeto para continuar.')
+}
+pedido.addEventListener('input', atualizarCanais)
+window.addEventListener('pageshow', atualizarCanais)
+atualizarCanais()
+$('#whats').onclick = () => {
+  if(!pedido.reportValidity()) return
+  limparAviso()
+  window.open('https://wa.me/5535999215995?text='+encodeURIComponent(mensagem()),'_blank','noopener,noreferrer')
+}

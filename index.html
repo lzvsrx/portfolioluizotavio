@@ -10,12 +10,12 @@
 <title>Luiz Otavio Valenzi Sousa • Desenvolvedor Full Stack, Fotógrafo e Youtuber</title>
 <meta name="description" content="Luiz Otavio Valenzi Sousa, desenvolvedor full stack, fotógrafo e youtuber em Pouso Alegre, MG. Conheça lojas virtuais, aplicativos e sistemas com IA e solicite um orçamento.">
 <link rel="icon" href="assets/code-xml.svg">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <body id="inicio">
 <a class="atalho" href="#pedido">Ir para orçamento</a>
 <header><div class="wrap">
 <a class="logo" href="#inicio"><img src="assets/code-xml.svg" alt="">Luiz Otavio<span>.dev</span></a>
-<nav id="navegacao" aria-label="Seções do portfólio"><a href="#servicos">Serviços</a><a href="#destaques">Projetos</a><a href="#galeria">Galeria</a><a href="#skills">Conhecimentos</a><a href="#formacao">Formação</a><a href="#certificados">Certificados</a><a class="repos-menu" href="#projetos">GitHub</a><a class="repos-menu" href="#contato">Dúvidas</a></nav>
+<nav id="navegacao" aria-label="Seções do portfólio"><a href="#servicos">Serviços</a><a href="#destaques">Projetos</a><a href="#galeria">Galeria</a><a href="#midia">Mídia</a><a href="#skills">Conhecimentos</a><a href="#formacao">Formação</a><a href="#certificados">Certificados</a><a class="repos-menu" href="#projetos">GitHub</a><a class="repos-menu" href="#contato">Dúvidas</a><a class="repos-menu" href="#depoimentos">Depoimentos</a><a class="repos-menu" href="#estatisticas">Estatísticas</a></nav>
 <a class="btn" href="#pedido"><img src="assets/mail.svg" alt="">Orçamento</a>
 <button hidden class="btn" id="menu" aria-controls="navegacao" aria-expanded="false">Menu</button>
 </div></header>
@@ -149,13 +149,34 @@
 <label>Serviço<select name="tipo"><option>Ainda não sei</option><option>Sites e lojas virtuais</option><option>Aplicativos</option><option>Sistemas e integrações</option><option>IA e automação</option><option>Testes e melhorias</option><option>Jogos e experiências 3D</option><option>Outro desafio</option></select></label>
 <label>O que você quer resolver?<textarea name="ideia" rows="4" required maxlength="700" placeholder="Quem vai usar e o que precisa fazer?"></textarea></label>
 <label>Prazo desejado (opcional)<input name="prazo" maxlength="60" placeholder="Ex. até março ou sem data definida"></label>
-<p>Escolha como enviar. No e-mail, revise o pedido e envie. No Instagram, copie o pedido aqui e cole na conversa com @luizotaviodevfull.</p>
+<p>Descreva o projeto para ver as opções de envio. Você revisa e envia a mensagem no aplicativo escolhido.</p>
+<div id="canais" hidden>
+<button class="btn" id="whats" type="button"><img src="assets/midia/chat.svg" alt="">Enviar pelo WhatsApp ↗</button>
 <button class="btn primary" type="submit"><img src="assets/mail.svg" alt="">Enviar por e-mail ↗</button>
 <button class="btn" type="button" id="direct"><img src="assets/instagram.svg" alt="">Preparar pedido pelo Instagram</button>
 <button class="btn" type="button" id="copiar">Copiar mensagem</button>
 <output aria-live="polite"></output>
 <a id="abrirDirect" class="btn" hidden href="https://ig.me/m/luizotaviodevfull" target="_blank" rel="noopener noreferrer">Abrir conversa no Instagram ↗</a>
+</div>
 </form>
+</section>
+<section id="midia">
+<h2><img src="assets/instagram.svg" alt="">Fotografia e vídeos</h2>
+<p>Meu retrato com a câmera e as artes dos vídeos que publiquei no <a href="https://www.instagram.com/luizotaviodevfull/">Instagram ↗</a>.</p>
+<div class="fotos">
+<a href="assets/luiz-otavio.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/previas/perfil.webp" alt="Luiz Otavio com a câmera nas mãos"></a>
+<a href="https://www.instagram.com/p/DgsHCwRu244/" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/midia/post-3.jpg" alt="Teraps para Linux no Instagram"></a>
+<a href="https://www.instagram.com/p/DgsCZ3dON5Z/" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/midia/post-4.jpg" alt="Creative React View no Instagram"></a>
+<a href="https://www.instagram.com/p/DgsfG4ROAHt/" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/midia/post-2.jpg" alt="Programação do LZDevFull no Instagram"></a>
+<a href="https://www.instagram.com/p/Dgr85VhssoM/" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/midia/post-7.jpg" alt="Identidade do canal LZDevFull no Instagram"></a>
+</div>
+<h3>Meus canais no YouTube</h3>
+<div class="videos">
+<article><a href="https://www.youtube.com/watch?v=wlaaZ_oLQEk" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/midia/wlaaZ_oLQEk.jpg" alt=""><strong>▶ Conheça o Terminal Creative Control</strong></a><a href="https://www.youtube.com/@lzdevfull/videos" target="_blank" rel="noopener noreferrer">Ver vídeos de @lzdevfull ↗</a></article><article><a href="https://www.youtube.com/watch?v=gG9oCfW_CX4" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/midia/gG9oCfW_CX4.jpg" alt=""><strong>▶ Mustang Fastback • Vida de Mecânico</strong></a><a href="https://www.youtube.com/@lzworldsgames/videos" target="_blank" rel="noopener noreferrer">Ver vídeos de @lzworldsgames ↗</a></article></div></section>
+<section id="depoimentos">
+<h2>Depoimentos de clientes</h2>
+<p>Já trabalhamos juntos? Conte qual era o desafio e como a entrega ajudou você. Só publico seu relato com sua autorização.</p>
+<a class="btn" href="mailto:valenzisousaluizotavio@gmail.com?subject=Depoimento%20sobre%20um%20projeto&amp;body=Projeto%3A%20%0AExperiência%3A%20%0ANome%20para%20exibição%3A%20%0AAutorizo%20publicação%20no%20portfólio%20(sim%20ou%20não)%3A%20">Enviar meu depoimento ↗</a>
 </section>
 <section id="projetos">
 <h2><img src="assets/code-xml.svg" alt="">Projetos no GitHub</h2>
@@ -194,7 +215,16 @@
 <div class="grid" id="lista"></div>
 <button class="btn" hidden>Mostrar mais</button>
 </section>
+<details id="estatisticas">
+<summary>Estatísticas de visitas e orçamentos</summary>
+<div class="grid">
+<article><output id="visitas">—</output> Visitas à página</article>
+<article><output id="pedidos">—</output> Orçamentos iniciados</article>
+</div>
+<p>Cada carregamento conta como uma visita. O primeiro clique para abrir um canal de envio com o pedido preenchido conta uma vez por página. O envio e a contratação não são confirmados.</p>
+<p>Contagem pública aproximada pelo <a href="https://abacus.jasoncameron.dev/">Abacus</a>. O serviço recebe a conexão e o tipo de evento, sem o texto do formulário. Um traço indica indisponibilidade.</p>
+</details>
 <footer><a href="#inicio">Luiz Otavio Valenzi Sousa ↑</a><a class="btn primary" href="#pedido">Conversar sobre um projeto →</a></footer></main>
-<script src="galeria.js?v=13"></script><script src="repos.js"></script><script src="projetos.js"></script><script src="cursos.js"></script><script src="site.js?v=6"></script>
-<script src="menu.js"></script><script src="movimento.js"></script>
+<script src="galeria.js?v=13"></script><script src="repos.js"></script><script src="projetos.js"></script><script src="cursos.js"></script><script src="site.js?v=14"></script>
+<script src="metricas.js"></script><script src="menu.js"></script><script src="movimento.js"></script>
 </body></html>
