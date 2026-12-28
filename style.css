@@ -104,3 +104,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .instagram img{width:19px}
 #contato .instagram{margin-top:14px;font-size:16px}
 .instagram:hover{text-decoration:underline}
+#pedido{scroll-margin-top:16px}
+#direct,#contato #abrirDirect{font-size:15px;color:#ffadd7;border-color:#a54878;background:#291829;justify-content:center}
+#pedido #copiar{background:transparent;border:none;text-decoration:underline;padding:4px}

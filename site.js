@@ -29,30 +29,47 @@ mostrar(9)
 
 const pedido = $('#pedido')
 const aviso = pedido.querySelector('output')
+function limparAviso(){ aviso.textContent = ""; $("#abrirDirect").hidden = true }
 document.querySelectorAll('[data-servico]').forEach(link => {
   link.onclick = () => {
     pedido.elements.tipo.value = link.dataset.servico
-    aviso.textContent = ''
+    limparAviso()
   }
 })
-pedido.oninput = () => aviso.textContent = ''
+pedido.oninput = limparAviso
 function mensagem(){
   const {tipo, ideia, prazo} = pedido.elements
   return ['Olá, Luiz! Gostaria de um orçamento.',tipo.value,ideia.value.trim(),prazo.value.trim() && 'Prazo desejado: '+prazo.value.trim()].filter(Boolean).join('\n\n')
 }
 pedido.onsubmit = evento => {
   evento.preventDefault()
+  limparAviso()
   const assunto = 'Orçamento — '+pedido.elements.tipo.value
   aviso.textContent = 'Se o aplicativo não abrir, copie a mensagem e envie para valenzisousaluizotavio@gmail.com.'
   location.href = $('.email').href+'?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(mensagem())
 }
-$('#copiar').onclick = async () => {
+document.querySelectorAll('.vitrine .pedido').forEach(link => {
+  link.onclick = () => {
+    const nome = link.closest('article').querySelector('h3').textContent
+    const referencia = 'Projeto semelhante a '+nome
+    const seletor = pedido.elements.tipo
+    if(!Array.from(seletor.options).some(op=>op.value===referencia)) seletor.add(new Option(referencia,referencia))
+    seletor.value = referencia
+    limparAviso()
+  }
+})
+async function copiarPedido(instagram){
   if(!pedido.reportValidity()) return
+  limparAviso()
   const texto = mensagem()
   try {
     await navigator.clipboard.writeText(texto)
-    aviso.textContent = 'Mensagem copiada. Envie para valenzisousaluizotavio@gmail.com.'
+    aviso.textContent = instagram ? 'Pedido copiado. Abra a conversa, cole a mensagem e envie.' : 'Mensagem copiada. Cole no e-mail ou no Instagram.'
   } catch {
-    aviso.textContent = texto
+    aviso.textContent = 'Selecione e copie o pedido abaixo antes de enviar.\n\n'+texto
   }
+  $('#abrirDirect').hidden = !instagram
+  if(instagram) $('#abrirDirect').scrollIntoView({block:'nearest'})
 }
+$('#direct').onclick = () => copiarPedido(true)
+$('#copiar').onclick = () => copiarPedido(false)
