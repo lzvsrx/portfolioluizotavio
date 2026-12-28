@@ -168,3 +168,35 @@ dialog img{clear:both;display:block;width:100%;height:65dvh;object-fit:contain}
 @keyframes acender{40%{filter:drop-shadow(0 0 7px currentColor);stroke-width:3.5}}
 @keyframes reflexo{from{background-position:100% 0}to{background-position:0 0}}
 @keyframes convite{45%{box-shadow:0 0 0 5px #55f4cd22,0 0 30px #55f4cd55}}
+
+/* Ondas, iluminação e transições da galeria */
+.hero{position:relative;isolation:isolate}
+.ondas{position:absolute;z-index:-1;inset:auto 0 0;width:100%;height:55%;pointer-events:none;fill:none;opacity:.34;mask-image:linear-gradient(90deg,transparent 30%,#000 65%,#000 90%,transparent)}
+@media(max-width:820px){.ondas{inset:40px 0 auto;height:200px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+@media(prefers-reduced-motion:no-preference){
+ .ondas path{stroke-dasharray:1 1;animation:tracar 1.8s cubic-bezier(.25,.65,.3,1) calc(var(--fila)*35ms) backwards}
+ .em-cena{animation:entrada .52s ease-out calc(var(--ordem)*65ms) backwards}
+ h2.em-cena:after{content:"";height:2px;flex:1;max-width:140px;background:linear-gradient(90deg,var(--mint),transparent);transform-origin:left;animation:linha .8s ease-out}
+ #tech .em-cena:not(:hover) img{animation:giro .65s ease-out calc(var(--ordem)*80ms)}
+ .album img,.vitrine img,#tech div,#servicos article,.btn,#projetos .grid a{transition:transform .32s ease,box-shadow .32s,border-color .32s}
+ .vitrine a:first-child,.album{overflow:hidden}
+ #servicos article,.vitrine article{position:relative;isolation:isolate}
+ #servicos article:before,.vitrine article:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),#55f4cd22,transparent);border-radius:inherit;opacity:0;transition:opacity .3s}
+ dialog[open]{animation:abrir .24s ease-out}
+ .filtros button[aria-pressed=true]{animation:selecionar .25s ease-out}
+ @media(hover:hover) and (pointer:fine){
+  #servicos article:hover:before,.vitrine article:hover:before{opacity:1}
+  #servicos article:hover,#tech div:hover,#projetos .grid a:hover{transform:translateY(-4px);border-color:#409787;box-shadow:0 12px 25px #0004}
+  #servicos article:hover img,#tech div:hover img{animation:giro .6s ease-out}
+  .album:hover img,.vitrine a:first-child:hover img{transform:scale(1.035)}
+  .logo:hover img{animation:giro .55s ease-out}
+  .btn:active{transform:scale(.97)}
+ }
+}
+@keyframes tracar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes entrada{from{opacity:.32;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes linha{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes giro{from{transform:perspective(220px) rotateY(-82deg)}to{transform:perspective(220px) rotateY(0)}}
+@keyframes abrir{from{opacity:.4;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes selecionar{50%{transform:scale(.95)}}
+@media(max-width:600px){h2.em-cena:after{display:none}}
