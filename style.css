@@ -141,3 +141,6 @@ dialog h3{margin:8px 0 16px}
 dialog img{clear:both;display:block;width:100%;height:65dvh;object-fit:contain}
 .controles{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px;text-align:center}
 @media(min-width:901px) and (max-width:1160px){nav{gap:8px;font-size:13px}}
+.hero small{line-height:1.65;letter-spacing:1px}
+.hero i{flex-shrink:0}
+@media(min-width:821px){#formacao .grid{grid-template-columns:repeat(2,1fr)}}
