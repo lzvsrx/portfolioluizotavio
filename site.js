@@ -27,3 +27,32 @@ function mostrar(limite){
 $('#certificados input').oninput = ()=>mostrar(9)
 mostrar(9)
 
+const pedido = $('#pedido')
+const aviso = pedido.querySelector('output')
+document.querySelectorAll('[data-servico]').forEach(link => {
+  link.onclick = () => {
+    pedido.elements.tipo.value = link.dataset.servico
+    aviso.textContent = ''
+  }
+})
+pedido.oninput = () => aviso.textContent = ''
+function mensagem(){
+  const {tipo, ideia, prazo} = pedido.elements
+  return ['Olá, Luiz! Gostaria de um orçamento.',tipo.value,ideia.value.trim(),prazo.value.trim() && 'Prazo desejado: '+prazo.value.trim()].filter(Boolean).join('\n\n')
+}
+pedido.onsubmit = evento => {
+  evento.preventDefault()
+  const assunto = 'Orçamento — '+pedido.elements.tipo.value
+  aviso.textContent = 'Se o aplicativo não abrir, copie a mensagem e envie para valenzisousaluizotavio@gmail.com.'
+  location.href = $('.email').href+'?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(mensagem())
+}
+$('#copiar').onclick = async () => {
+  if(!pedido.reportValidity()) return
+  const texto = mensagem()
+  try {
+    await navigator.clipboard.writeText(texto)
+    aviso.textContent = 'Mensagem copiada. Envie para valenzisousaluizotavio@gmail.com.'
+  } catch {
+    aviso.textContent = texto
+  }
+}
