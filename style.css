@@ -121,3 +121,5 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .atalho:focus{top:12px}
 :focus-visible{outline:3px solid #55f4cd;outline-offset:3px}
 @media(min-width:761px){.vitrine:has(.caso[open]){align-items:start}}
+.credito{margin:0 24px 16px;padding-left:12px;border-left:2px solid var(--mint);font-size:15px;line-height:1.45;color:#d7e4f2;overflow-wrap:anywhere}
+.credito strong{display:block;color:var(--mint);font-size:13px}
